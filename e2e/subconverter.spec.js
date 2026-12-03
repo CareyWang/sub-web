@@ -198,4 +198,24 @@ test.describe('移动端布局', () => {
       expect(button.x + button.width, name + ' 右侧溢出').toBeLessThanOrEqual(375)
     }
   })
+
+  test('弹窗、输入框和确认按钮不溢出', async ({ page }) => {
+    for (const [name, title] of [['上传配置', 'Remote config upload'], ['从 URL 解析', '解析 Subconverter 链接']]) {
+      await page.getByRole('button', { name, exact: true }).click()
+      const dialog = page.locator('.el-dialog', { hasText: title })
+      await expect(dialog).toBeVisible()
+
+      const dialogBounds = await box(dialog)
+      expect(dialogBounds.x, title + ' 左侧溢出').toBeGreaterThanOrEqual(0)
+      expect(dialogBounds.x + dialogBounds.width, title + ' 右侧溢出').toBeLessThanOrEqual(375)
+
+      for (const target of [dialog.getByRole('textbox'), dialog.getByRole('button', { name: '确 定' })]) {
+        const bounds = await box(target)
+        expect(bounds.x, title + ' 内容左侧溢出').toBeGreaterThanOrEqual(dialogBounds.x)
+        expect(bounds.x + bounds.width, title + ' 内容右侧溢出').toBeLessThanOrEqual(dialogBounds.x + dialogBounds.width)
+      }
+      await dialog.getByRole('button', { name: '取 消' }).click()
+      await expect(dialog).toBeHidden()
+    }
+  })
 })

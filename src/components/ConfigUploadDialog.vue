@@ -4,7 +4,7 @@
     :show-close="false"
     :close-on-click-modal="!loading"
     :close-on-press-escape="!loading"
-    width="700px"
+    width="min(700px, calc(100% - 32px))"
   >
     <template #header>
       Remote config upload

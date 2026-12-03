@@ -4,15 +4,15 @@
     :show-close="false"
     :close-on-click-modal="!loading"
     :close-on-press-escape="!loading"
-    width="700px"
+    width="min(700px, calc(100% - 32px))"
   >
     <template #header>
       解析 Subconverter 链接
     </template>
 
-    <el-form label-position="left" :inline="true">
+    <el-form label-position="left">
       <el-form-item prop="loadConfig" label="订阅链接：" label-width="85px">
-        <el-input v-model="localLoadConfig" :disabled="loading" style="width: 565px" />
+        <el-input v-model="localLoadConfig" :disabled="loading" />
       </el-form-item>
     </el-form>
 
