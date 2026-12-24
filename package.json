@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "element-plus": "^2.14.4",
     "vue": "^3.5.45",
     "vue-router": "^4.6.4"
