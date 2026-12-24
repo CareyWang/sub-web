@@ -28,6 +28,6 @@
     "eslint-plugin-vue": "^9.33.0",
     "sass": "^1.101.0",
     "unplugin-element-plus": "^0.11.2",
-    "vite": "^8.1.6"
+    "vite": "^8.1.7"
   }
 }
